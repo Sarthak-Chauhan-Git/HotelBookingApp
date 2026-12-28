@@ -3,6 +3,14 @@ if(process.env.NODE_ENV != "production"){
   require("dotenv").config();
 }
 
+// Fail fast before connecting to MongoDB; do not print credential values.
+const requiredEnvironment = ["ATLAS_URL", "SECRET"];
+const missingEnvironment = requiredEnvironment.filter((name) => !process.env[name]);
+if (missingEnvironment.length) {
+  console.error("Missing required environment variables: " + missingEnvironment.join(", "));
+  process.exit(1);
+}
+
 // Imports
 const express = require("express");
 const app = express();
@@ -32,16 +40,6 @@ app.use(express.static(path.join(__dirname, "/public")));
 
 // Connect database
 const ATLAS_URL = process.env.ATLAS_URL;
-main()
-  .then((res) => {
-    console.log("Database connection succeded");
-  })
-  .catch((e) => {
-    console.log(e);
-  });
-async function main() {
-  await mongoose.connect(ATLAS_URL);
-}
 
 // Session setup
 const store = MongoStore.create({
@@ -84,12 +82,6 @@ app.use((req,res,next)=>{
   next(); 
 });
 
-// Start server
-
-app.listen(8080, () => {
-  console.log("Server listning on port 8080");
-});
-
 // Routes setup
 app.use("/listings", listingRoute);
 app.use("/listings/:id/reviews", reviewRoute);
@@ -109,6 +101,15 @@ app.use((err, req, res, next) => {
   }
 });
 
-
-
-
+// Start accepting requests only after the database connection is established.
+const port = process.env.PORT || 8080;
+mongoose.connect(ATLAS_URL)
+  .then(() => {
+    app.listen(port, () => {
+      console.log("Server listening on port " + port);
+    });
+  })
+  .catch(() => {
+    console.error("Database connection failed; check ATLAS_URL and network access.");
+    process.exit(1);
+  });

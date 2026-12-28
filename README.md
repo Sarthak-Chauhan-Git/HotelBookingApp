@@ -62,25 +62,27 @@ HotelBookingApp/
 ```bash
 git clone https://github.com/Sarthak-Chauhan-Git/HotelBookingApp.git
 cd HotelBookingApp
-````
+```
 
 ### 2. Install Dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file in the root and add the following:
+Copy `.env.example` to `.env` in the root, then supply your own values. MongoDB and the session secret are required for startup; the cloud and map settings enable their respective features. Do not commit your `.env`.
 
 ```env
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
+ATLAS_URL=mongodb://127.0.0.1:27017/hotel-app
+SECRET=replace_with_your_session_secret
+CLOUD_NAME=your_cloud_name
+API_KEY=your_cloudinary_api_key
+API_SECRET=your_cloudinary_api_secret
 MAPTILER_KEY=your_maptiler_key
-DB_URL=mongodb://127.0.0.1:27017/hotel-app
-SESSION_SECRET=your_session_secret
+GEOAPIFY_KEY=your_geoapify_key
+PORT=8080
 ```
 
 ### 4. Run the App
@@ -89,9 +91,20 @@ SESSION_SECRET=your_session_secret
 npm start
 ```
 
-Then open [http://localhost:3000](http://localhost:3000) in your browser.
+Then open [http://localhost:8080/listings](http://localhost:8080/listings) in your browser (or use the configured PORT). The server starts only after MongoDB connects.
 
 ---
+
+## Tests
+
+```bash
+npm test
+```
+
+Unit tests cover listing/review validation and geocoding configuration without
+calling external services. A startup test verifies that missing database/session
+settings fail before opening a network connection. A full end-to-end booking
+and upload test requires a configured test MongoDB and cloud services.
 
 ## 🐞 Common Issues
 
@@ -125,12 +138,12 @@ npm install --legacy-peer-deps
 4. Build command:
 
    ```bash
-   npm install
+   npm ci
    ```
 5. Start command:
 
    ```bash
-   node app.js
+   npm start
    ```
 
 ---
