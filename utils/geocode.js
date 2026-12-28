@@ -1,6 +1,7 @@
 module.exports = async function getCoordinates(locationStr) {
   if (!locationStr) throw new Error("Location string is required");
-  const API_KEY = process.env.GEOAPIFY_KEY || "1697e4e5933b46c591e5a246df38258d";
+  const API_KEY = process.env.GEOAPIFY_KEY;
+  if (!API_KEY) throw new Error("GEOAPIFY_KEY is not configured");
   const url = `https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(
     locationStr
   )}&apiKey=${API_KEY}`;
