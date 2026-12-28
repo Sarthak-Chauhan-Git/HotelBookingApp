@@ -1,6 +1,6 @@
-# 🏨 HotelBookingApp — AirBnB Inspired
+# Hotel Booking App
 
-A full-stack hotel booking web application inspired by **AirBnB**, built with Node.js, Express, MongoDB, and EJS templating. Users can browse listings, leave reviews, and manage their own properties.
+A full-stack accommodation listing project built with Node.js, Express, MongoDB and EJS as part of my web development learning. Users can browse listings, leave reviews, and manage their own properties.
 ---
 
 ## 🚀 Features
@@ -13,7 +13,7 @@ A full-stack hotel booking web application inspired by **AirBnB**, built with No
 - 🗺️ **Interactive map with MapTiler**
 - ✅ **Form validation with Joi**
 - 💬 **Flash messages for actions**
-- 📦 **Production-ready for deployment**
+- Deployment configuration notes for Render
 
 ---
 
@@ -44,14 +44,14 @@ HotelBookingApp/
 │   ├── reviews/
 │   └── partials/
 ├── public/               # Static assets
-├── middleware/           # Custom middleware
+├── middleware.js         # Custom middleware
 ├── cloudConfig.js        # Cloudinary config
 ├── app.js                # Entry point
 ├── .env                  # Environment variables (ignored)
 ├── package.json
 └── README.md
 
-````
+```
 
 ---
 
